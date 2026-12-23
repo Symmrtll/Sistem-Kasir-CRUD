@@ -1,0 +1,4 @@
+<?php
+namespace App\Http\Controllers;
+use App\Models\Supplier;use Illuminate\Http\Request;
+class SupplierController extends Controller {public function index(){$suppliers=Supplier::latest()->paginate(12);return view('suppliers.index',compact('suppliers'));}public function store(Request $r){$d=$r->validate(['name'=>'required|string|max:150','email'=>'nullable|email','phone'=>'nullable|string|max:30','address'=>'nullable|string']);Supplier::create($d);return back()->with('success','Supplier ditambahkan.');}public function update(Request $r,Supplier $supplier){$d=$r->validate(['name'=>'required|string|max:150','email'=>'nullable|email','phone'=>'nullable|string|max:30','address'=>'nullable|string']);$supplier->update($d);return back()->with('success','Supplier diperbarui.');}public function destroy(Supplier $supplier){$supplier->delete();return back()->with('success','Supplier dihapus.');}}

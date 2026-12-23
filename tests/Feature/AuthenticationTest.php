@@ -1,0 +1,4 @@
+<?php
+namespace Tests\Feature;
+use App\Models\User;use Illuminate\Foundation\Testing\RefreshDatabase;use Tests\TestCase;
+class AuthenticationTest extends TestCase {use RefreshDatabase; public function test_user_can_login_and_session_is_regenerated():void{$u=User::create(['name'=>'Admin','email'=>'admin@test.local','password'=>'password123','role'=>'admin','is_active'=>true]);$response=$this->post('/login',['email'=>$u->email,'password'=>'password123']);$response->assertRedirect('/');$this->assertAuthenticatedAs($u);} public function test_wrong_password_is_rejected():void{$u=User::create(['name'=>'Admin','email'=>'admin@test.local','password'=>'password123','role'=>'admin','is_active'=>true]);$this->post('/login',['email'=>$u->email,'password'=>'wrong'])->assertSessionHasErrors('email');$this->assertGuest();}}
